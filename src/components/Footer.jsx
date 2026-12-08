@@ -1,11 +1,18 @@
+import { usePortfolio } from "../context/PortfolioContext";
+
 export default function Footer() {
+  const { profile, language } = usePortfolio();
+  const isEnglish = language === "en";
+
   return (
     <footer style={styles.footer}>
       <p>
-        <strong>Jesús David Leguizamo Velasco</strong> — Desarrollador Backend (C# · JavaScript · Python · PHP · SQL)
+        <strong>{profile.fullName}</strong> — {isEnglish ? "Software Developer" : "Desarrollador de Software"}
       </p>
       <p style={styles.sub}>
-        Proyecto Final de Desarrollo de Software · Arquitectura React + Context API + Integración IA · 2026
+        {isEnglish
+          ? "Software Development Final Project · React + Context API + AI Integration · 2026"
+          : "Proyecto Final de Desarrollo de Software · Arquitectura React + Context API + Integración IA · 2026"}
       </p>
     </footer>
   );

@@ -23,6 +23,31 @@ export const developerProfile = {
   ]
 };
 
+export const portfolioProfiles = [
+  {
+    id: "jesus",
+    fullName: "Jesús David Leguizamo Velasco",
+    role: "Desarrollador Backend & Arquitecto de Software",
+    age: 21,
+    avatar: "https://github.com/Jesuslegui.png",
+    githubUrl: "https://github.com/Jesuslegui",
+    linkedinUrl: "https://www.linkedin.com/in/jesus-david-leguizamo-velasco-3061b5314/",
+    tagline: "Construyendo APIs robustas, arquitecturas escalables y soluciones orientadas a datos.",
+    roleEn: "Backend Developer & Software Architect"
+  },
+  {
+    id: "jackeline",
+    fullName: "Jackeline Garcia Toro",
+    role: "Desarrolladora de Software",
+    age: null,
+    avatar: "https://github.com/jackelinegarcia0426.png",
+    githubUrl: "https://github.com/jackelinegarcia0426",
+    linkedinUrl: "",
+    tagline: "Creando soluciones digitales enfocadas en tecnología, aprendizaje y trabajo en equipo.",
+    roleEn: "Software Developer"
+  }
+];
+
 // Cada proyecto tiene 8 atributos obligatorios:
 // 1. id, 2. title, 3. category, 4. mainTech, 5. shortDescription (5 visibles en tarjeta)
 // 6. fullDescription, 7. repoUrl, 8. architectureHighlights (3 adicionales en Sidebar)

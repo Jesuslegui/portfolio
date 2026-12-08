@@ -1,10 +1,12 @@
 import { createContext, useState, useEffect, useContext } from "react";
-import { initialProjects } from "../data/portfolioData";
+import { initialProjects, portfolioProfiles } from "../data/portfolioData";
 
 const PortfolioContext = createContext();
 
 export const PortfolioProvider = ({ children }) => {
   const [activeView, setActiveView] = useState("bio"); // 'bio' | 'projects' | 'stack' | 'chat' | 'value'
+  const [activeProfile, setActiveProfile] = useState("jesus");
+  const [language, setLanguage] = useState("es");
   const [projects, setProjects] = useState([]);
   const [selectedProject, setSelectedProject] = useState(null);
   const [chatHistory, setChatHistory] = useState([
@@ -39,6 +41,11 @@ export const PortfolioProvider = ({ children }) => {
       value={{
         activeView,
         setActiveView,
+        activeProfile,
+        setActiveProfile,
+        profile: portfolioProfiles.find((item) => item.id === activeProfile) ?? portfolioProfiles[0],
+        language,
+        setLanguage,
         projects,
         selectedProject,
         setSelectedProject,

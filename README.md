@@ -2,6 +2,19 @@
 
 Aplicación web de portafolio construida con React y Vite para presentar perfil, proyectos backend, tecnologías, experiencia, contacto y una propuesta de valor. Incluye navegación entre cinco vistas, catálogo filtrable y paginado, detalle de proyectos y un asistente conversacional conectado con Gemini API.
 
+**Proyecto final actualizado — diciembre de 2026**
+
+Este proyecto fue desarrollado como portafolio profesional por Jesús David Leguizamo Velasco y Jackeline Garcia Toro. La interfaz permite alternar entre ambos integrantes mediante los botones **JD/JG**, además de cambiar el idioma visual mediante el sticker **ES/EN**.
+
+## Cambios finales de la última semana
+
+- Integración del segundo integrante del equipo, Jackeline Garcia Toro.
+- Alternador de perfiles JD/JG en la barra de navegación.
+- Sticker de cambio de idioma entre español e inglés.
+- Actualización de la identidad visual del perfil seleccionado.
+- Preparación del README y de la documentación de entrega final.
+- Validación de la compilación, navegación, vistas y componentes React.
+
 ## Requisitos
 
 - Node.js compatible con Vite 8.
