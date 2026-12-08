@@ -1,25 +1,29 @@
-import { developerProfile } from "../data/portfolioData";
 import { usePortfolio } from "../context/PortfolioContext";
 import Footer from "../components/Footer";
 
 export default function HomeBioView() {
-  const { setActiveView } = usePortfolio();
+  const { setActiveView, profile, language } = usePortfolio();
+  const isEnglish = language === "en";
+  const displayedRole = isEnglish ? profile.roleEn ?? profile.role : profile.role;
+  const ageText = profile.age ? ` · ${profile.age} ${isEnglish ? "years" : "años"}` : "";
 
   return (
     <div>
       <section style={styles.banner}>
         <img
-          src={developerProfile.avatar}
-          alt={developerProfile.fullName}
+          src={profile.avatar}
+          alt={profile.fullName}
           style={styles.avatar}
         />
         <div>
-          <span style={styles.pill}>Disponible para proyectos Backend</span>
-          <h1 style={styles.title}>{developerProfile.fullName}</h1>
+          <span style={styles.pill}>{isEnglish ? "Available for software projects" : "Disponible para proyectos de software"}</span>
+          <h1 style={styles.title}>{profile.fullName}</h1>
           <h2 style={styles.subtitle}>
-            {developerProfile.role} · {developerProfile.age} años
+            {displayedRole}{ageText}
           </h2>
-          <p style={styles.desc}>{developerProfile.tagline}</p>
+          <p style={styles.desc}>{isEnglish
+            ? "Building reliable software, clean architectures and data-driven solutions."
+            : profile.tagline}</p>
 
           {/* 2 Botones Call To Action obligatorios */}
           <div style={styles.ctaGroup}>
@@ -27,13 +31,13 @@ export default function HomeBioView() {
               style={styles.primaryCta}
               onClick={() => setActiveView("projects")}
             >
-              Explorar Proyectos (15)
+              {isEnglish ? "Explore Projects (15)" : "Explorar Proyectos (15)"}
             </button>
             <button
               style={styles.secondaryCta}
               onClick={() => setActiveView("chat")}
             >
-              Contactar / Hablar con mi IA
+              {isEnglish ? "Contact / Talk to AI" : "Contactar / Hablar con mi IA"}
             </button>
           </div>
         </div>
@@ -41,9 +45,43 @@ export default function HomeBioView() {
 
       {/* Sección Biografía (3 elementos) */}
       <section style={styles.section}>
-        <h2>Biografía y Perfil Profesional</h2>
+        <h2>{isEnglish ? "Biography & Professional Profile" : "Biografía y Perfil Profesional"}</h2>
         <div style={styles.grid}>
-          {developerProfile.bioItems.map((item, idx) => (
+          {(profile.id === "jackeline"
+            ? [
+                {
+                  title: isEnglish ? "Software Profile" : "Perfil de Software",
+                  detail: isEnglish
+                    ? "Developer from the software development team, focused on learning and delivering complete solutions."
+                    : "Integrante del proyecto de desarrollo de software, enfocada en el aprendizaje y la entrega de soluciones completas."
+                },
+                {
+                  title: isEnglish ? "Academic Training" : "Formación Académica",
+                  detail: isEnglish
+                    ? "Student of Information Systems Technology at the Antonio José Camacho University Institution."
+                    : "Estudiante de Tecnología en Sistemas de Información en la Institución Universitaria Antonio José Camacho."
+                },
+                {
+                  title: isEnglish ? "Teamwork" : "Trabajo en Equipo",
+                  detail: isEnglish
+                    ? "Collaborates on requirements analysis, interface development, testing and final project documentation."
+                    : "Participa en el análisis de requerimientos, desarrollo de interfaces, pruebas y documentación del proyecto final."
+                }
+              ]
+            : [
+                {
+                  title: "Enfoque Backend & Datos",
+                  detail: "Especializado en lógica de servidor, diseño de bases de datos relacionales y construcción de APIs RESTful de alto rendimiento."
+                },
+                {
+                  title: "Formación Académica",
+                  detail: "Estudiante de Tecnología en Sistemas de Información en la Institución Universitaria Antonio José Camacho."
+                },
+                {
+                  title: "Resolución de Problemas Reales",
+                  detail: "Experiencia integrando seguridad, estructuras de datos optimizadas y control de calidad en software."
+                }
+              ]).map((item, idx) => (
             <article key={idx} style={styles.card}>
               <h3>{item.title}</h3>
               <p>{item.detail}</p>
@@ -54,24 +92,26 @@ export default function HomeBioView() {
 
       {/* Sección Redes Sociales (mínimo 2) */}
       <section style={styles.section}>
-        <h2>Redes Profesionales y Repositorios</h2>
+        <h2>{isEnglish ? "Professional Networks & Repositories" : "Redes Profesionales y Repositorios"}</h2>
         <div style={styles.socialRow}>
           <a
-            href={developerProfile.githubUrl}
+            href={profile.githubUrl}
             target="_blank"
             rel="noreferrer"
             style={styles.socialLink}
           >
-            GitHub (@Jesuslegui) ↗
+            GitHub @{profile.id === "jesus" ? "Jesuslegui" : "jackelinegarcia0426"} ↗
           </a>
-          <a
-            href={developerProfile.linkedinUrl}
-            target="_blank"
-            rel="noreferrer"
-            style={styles.socialLink}
-          >
-            LinkedIn Profesional ↗
-          </a>
+          {profile.linkedinUrl && (
+            <a
+              href={profile.linkedinUrl}
+              target="_blank"
+              rel="noreferrer"
+              style={styles.socialLink}
+            >
+              LinkedIn ↗
+            </a>
+          )}
         </div>
       </section>
 
