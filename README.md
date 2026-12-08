@@ -154,4 +154,4 @@ React, Vite, JavaScript/JSX, CSS, Context API, Gemini API, C#, PHP/Laravel, Next
 
 - **Repositorio:** https://github.com/Jesuslegui/portfolio
 - **README:** describe vistas, requerimientos funcionales, componentes del sistema y pasos de ejecución.
-- **Presentación PDF:** debe entregarse como archivo aparte siguiendo la agenda del documento de requerimientos de la asignatura; no está incluida en este repositorio en este momento.
+- **Presentación PDF:** [Ver o descargar la presentación del proyecto](docs/Portafolio-profesional-v2.0.0.pdf).
